@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Prince Pro Store - Ultimate Toolkit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --prime-red: #e31b23;
+            --prime-blue: #0a2b5e;
+            --prime-red-light: #ff4d55;
+            --prime-blue-light: #1e4a8a;
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --light-bg: #f8fafc;
+            --premium-gold: #ffd700;
+            --premium-orange: #ff8c00;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef9f5 0%, #f0f2fa 100%);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: #e2e8f0;
+        }
+
+        /* Start Page Styles */
+        .start-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: radial-gradient(circle at 20% 30%, #fff5ed, #eef2ff);
+        }
+
+        body.dark-mode .start-wrapper {
+            background: radial-gradient(circle at 20% 30%, #0f172a, #0a0f1c);
+        }
+
+        .start-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(227,27,35,0.3);
+            transition: 0.3s;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark-mode .start-card {
+            background: var(--dark-surface);
+            border-color: rgba(227,27,35,0.5);
+        }
+
+        .start-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--prime-red), var(--prime-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 35px rgba(227,27,35,0.4); }
+            100% { transform: scale(1); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        }
+
+        .start-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .start-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .start-subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .start-subtitle {
+            color: #94a3b8;
+        }
+
+        .start-btn {
+            background: linear-gradient(95deg, #25d366, #128C7E);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(37,211,102,0.4);
+        }
+
+        .small-admin-btn {
+            background: transparent;
+            border: 1px solid var(--prime-red);
+            color: var(--prime-red);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+            margin-top: 0.5rem;
+        }
+
+        .small-admin-btn:hover {
+            background: var(--prime-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .small-admin-btn {
+            border-color: var(--prime-red);
+            color: #ff6b6b;
+        }
+
+        body.dark-mode .small-admin-btn:hover {
+            background: var(--prime-red);
+            color: white;
+        }
+
+        .start-footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        body.dark-mode .start-footer {
+            border-top-color: #334155;
+        }
+
+        .panel-container {
+            display: none;
+        }
+
+        .panel-container.active {
+            display: block;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(95deg, var(--prime-blue), #0f3b6f);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(95deg, var(--prime-red), #b01018);
+        }
+
+        /* User Panel Styles */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: radial-gradient(circle at 20% 30%, #fff5ed, #eef2ff);
+        }
+
+        body.dark-mode .login-wrapper {
+            background: radial-gradient(circle at 20% 30%, #0f172a, #0a0f1c);
+        }
+
+        .login-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+            padding: 2rem 2rem 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(227,27,35,0.3);
+            position: relative;
+        }
+
+        body.dark-mode .login-card {
+            background: var(--dark-surface);
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--prime-red), var(--prime-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .site-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: var(--prime-blue);
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        body.dark-mode .input-group label {
+            color: #facc15;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            background: white;
+        }
+
+        body.dark-mode .input-group input {
+            background: #0f172a;
+            border-color: #334155;
+            color: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--prime-red);
+            box-shadow: 0 0 0 3px rgba(227,27,35,0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(95deg, var(--prime-red), #b01018);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.85rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            box-shadow: 0 5px 12px rgba(227,27,35,0.3);
+        }
+
+        .access-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #25d366, #128C7E);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.85rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .admin-whatsapp {
+            background: #25d36615;
+            margin: 1.2rem 0;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            border: 1px solid #25d36660;
+        }
+
+        .admin-whatsapp a {
+            text-decoration: none;
+            font-weight: 700;
+            color: #075e54;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .premium-note {
+            background: #fff1f0;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            color: var(--prime-red);
+            font-weight: 600;
+            margin: 0.8rem 0;
+        }
+
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0 0;
+            justify-content: center;
+        }
+
+        .pkg-card {
+            flex: 1;
+            min-width: 130px;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--prime-red);
+            border-bottom: 2px solid var(--prime-blue);
+            text-align: center;
+        }
+
+        body.dark-mode .pkg-card {
+            background: var(--dark-surface);
+            border-bottom-color: #facc15;
+        }
+
+        .pkg-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--prime-blue);
+        }
+
+        .pkg-desc {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 8px 0;
+            color: #334155;
+        }
+
+        .buy-btn {
+            background: var(--prime-red);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 90%;
+            font-size: 0.8rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .dash-header {
+            background: var(--dark-surface);
+        }
+
+        .dash-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .search-area {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.3rem 1rem;
+            border-radius: 3rem;
+        }
+
+        .search-area input {
+            padding: 0.6rem 1rem;
+            border: none;
+            background: transparent;
+            width: 220px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .theme-toggle, .logout-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(135deg, var(--prime-blue), #1e3a8a);
+            color: white;
+        }
+
+        .logout-btn {
+            background: var(--prime-red);
+            color: white;
+        }
+
+        .section-header {
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, var(--prime-red), var(--prime-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 3px solid var(--prime-red);
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .premium-card {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            cursor: pointer;
+        }
+
+        body.dark-mode .premium-card {
+            background: linear-gradient(135deg, #3a2a1a 0%, #5a3a2a 100%);
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, #ffb347, #ff8c00, #ffd700);
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(255, 140, 0, 0.35);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #2d1f00;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 3;
+        }
+
+        .card-icon {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.2));
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-icon img {
+            width: 90px;
+            height: 90px;
+            border-radius: 25px;
+            object-fit: cover;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            border: 3px solid #ffd700;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+        }
+
+        body.dark-mode .card-content {
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        .card-content h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff8c00, #ffd700, #ff6b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: #4a3a2a;
+            margin-bottom: 1.3rem;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .card-description {
+            color: #fdebb3;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(95deg, #ff8c00, #ff6b00);
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(95deg, #ffa500, #ff8c00);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #fff5e6, #ffe4cc);
+            border-radius: 2rem;
+            color: #b85c1a;
+            border: 2px solid #ffd700;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1rem;
+            color: #b85c1a;
+            font-weight: 600;
+            border-top: 2px solid #ffd700;
+        }
+
+        .admin-email {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #b85c1a;
+            font-weight: 500;
+        }
+
+        /* Admin Panel Styles */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--prime-red);
+        }
+
+        body.dark-mode .admin-card {
+            background: var(--dark-surface);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--prime-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        body.dark-mode .form-group input, body.dark-mode .form-group select {
+            background: #0f172a;
+            border-color: #334155;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, var(--prime-red), #b01018);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        .items-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .list-item {
+            background: #f8fafc;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .list-item {
+            background: #0f172a;
+        }
+
+        .delete-btn {
+            background: var(--prime-red);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .subadmin-item {
+            background: #eef2ff;
+            padding: 0.6rem;
+            border-radius: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        body.dark-mode .subadmin-item {
+            background: #2d3748;
+        }
+
+        .history-item {
+            background: #fef3c7;
+            padding: 0.5rem;
+            border-radius: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            border-left: 3px solid var(--prime-red);
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--prime-red), var(--prime-blue));
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .info-note {
+            background: #e0e7ff;
+            padding: 0.5rem;
+            border-radius: 0.8rem;
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            color: #1e3a8a;
+        }
+
+        body.dark-mode .info-note {
+            background: #1e293b;
+            color: #93c5fd;
+        }
+
+        /* Hacking Animation */
+        .hacking-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(10,43,94,0.95));
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeOut 3s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; visibility: visible; }
+            70% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        .hacking-text {
+            text-align: center;
+            animation: glitch 1s infinite;
+        }
+
+        .hacking-text h1 {
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000;
+            margin-bottom: 1rem;
+            font-family: monospace;
+        }
+
+        .hacking-text p {
+            font-size: 1.5rem;
+            color: #ff6b00;
+            text-shadow: 0 0 5px #ff0000;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75); }
+            14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75); }
+            100% { text-shadow: -0.025em 0 0 rgba(255,0,0,0.75), -0.025em -0.025em 0 rgba(0,255,0,0.75); }
+        }
+
+        @media (max-width: 768px) {
+            .premium-grid { grid-template-columns: 1fr; }
+            .packages { flex-direction: column; }
+            .dash-header { flex-direction: column; text-align: center; }
+            .admin-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- START PAGE (First Page) -->
+<div id="startPage" class="start-wrapper">
+    <div class="start-card">
+        <div class="start-logo">
+            <img src="https://i.ibb.co/xKxNmqWQ/IMG-20260330-WA0104.jpg" alt="Prince Pro Store Logo">
+        </div>
+        <h1 class="start-title">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</h1>
+        <p class="start-subtitle">Premium Toolkit Platform</p>
+        
+        <button class="start-btn" onclick="openUserPanel()">
+            <i class="fas fa-play"></i> Start
+        </button>
+        
+        <button class="small-admin-btn" onclick="openAdminPanelFromStart()">
+            <i class="fas fa-user-shield"></i> Admin Login
+        </button>
+        
+        <div class="start-footer">
+            <i class="fas fa-crown"></i> Provider: Mr Prince Team 2026
+            <div class="admin-email" style="margin-top: 0.3rem;">
+                <i class="fas fa-envelope"></i> Admin: Mrprince0911@gmail.com
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- USER PANEL CONTAINER -->
+<div id="userPanel" class="panel-container">
+    <button class="back-btn" onclick="goBackToStart()">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+    
+    <div id="userLoginSection" class="login-wrapper">
+        <div class="login-card">
+            <div class="logo-circle">
+                <img src="https://i.ibb.co/xKxNmqWQ/IMG-20260330-WA0104.jpg" alt="Prince Pro Store Logo">
+            </div>
+            <div class="site-name">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</div>
+            
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter your username">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button class="btn-login" onclick="playClickSound(); handleUserLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+            
+            <button class="access-btn" onclick="playClickSound(); openAccessWhatsApp()">
+                <i class="fas fa-key"></i> Need Access? Contact Admin
+            </button>
+            
+            <div class="admin-whatsapp">
+                <a href="https://wa.me/923302343467?text=Hello%20I%20need%20access%20to%20Prince%20Pro%20Store%20premium%20plan" target="_blank" onclick="playClickSound()">
+                    <i class="fab fa-whatsapp"></i> I need for access in your website please give me in premium plan
+                </a>
+            </div>
+            
+            <div class="premium-note">
+                <i class="fas fa-crown"></i> Get Premium Access — Contact Admin on WhatsApp
+            </div>
+            
+            <div class="packages">
+                <div class="pkg-card">
+                    <div class="pkg-price">300₨</div>
+                    <div class="pkg-desc">1 Month Access</div>
+                    <button class="buy-btn" onclick="playClickSound(); contactForPackage('300rs - 1 Month Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-price">500₨</div>
+                    <div class="pkg-desc">5 Month Access</div>
+                    <button class="buy-btn" onclick="playClickSound(); contactForPackage('500rs - 5 Month Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-price">800₨</div>
+                    <div class="pkg-desc">1 Year Access</div>
+                    <button class="buy-btn" onclick="playClickSound(); contactForPackage('800rs - 1 Year Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+                </div>
+                <div class="pkg-card">
+                    <div class="pkg-price">1200₨</div>
+                    <div class="pkg-desc">Lifetime Access</div>
+                    <button class="buy-btn" onclick="playClickSound(); contactForPackage('1200rs - Lifetime Access')"><i class="fab fa-whatsapp"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="userDashboardSection" class="dashboard-container" style="display: none;">
+        <div class="dash-header">
+            <div class="dash-title">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</div>
+            <div class="search-area">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tools..." onkeyup="filterUserItems()">
+            </div>
+            <button class="theme-toggle" onclick="playClickSound(); toggleDarkMode()"><i class="fas fa-moon"></i> Dark/Light</button>
+            <button class="logout-btn" onclick="playClickSound(); userLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+        
+        <div class="section-header">
+            <h2><i class="fas fa-wrench" style="color: var(--prime-red);"></i> Tools</h2>
+        </div>
+        <div id="toolsGrid" class="premium-grid"></div>
+        
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> Provider: Mr Prince Team 2026
+            <div class="admin-email">
+                <i class="fas fa-envelope"></i> Admin: Mrprince0911@gmail.com
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PANEL CONTAINER -->
+<div id="adminPanel" class="panel-container">
+    <button class="back-btn" onclick="goBackToStart()">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+    <div id="adminLoginSection" class="login-wrapper">
+        <div class="login-card">
+            <div class="logo-circle">
+                <img src="https://i.ibb.co/xKxNmqWQ/IMG-20260330-WA0104.jpg" alt="Prince Pro Store Logo">
+            </div>
+            <div class="site-name">Admin Panel<br><span style="font-size: 0.8rem;">𝐏𝐫𝐢𝐧𝐜𝐞 𝐏𝐫𝐨 𝐒𝐭𝐨𝐫𝐞</span></div>
+            
+            <div class="input-group">
+                <label><i class="fas fa-key"></i> Admin Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+            </div>
+            <button class="btn-login" onclick="playClickSound(); handleAdminLogin()"><i class="fas fa-sign-in-alt"></i> Access Admin</button>
+        </div>
+    </div>
+
+    <div id="adminDashboardSection" class="dashboard-container" style="display: none;">
+        <div class="dash-header">
+            <div class="header-logo" style="display: flex; align-items: center; gap: 0.8rem;">
+                <img src="https://i.ibb.co/xKxNmqWQ/IMG-20260330-WA0104.jpg" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--prime-red);">
+                <div class="dash-title">Prince Pro Store Admin</div>
+            </div>
+            <div>
+                <span id="adminRoleBadge" class="admin-badge">Original Admin</span>
+                <button class="theme-toggle" onclick="playClickSound(); toggleDarkMode()"><i class="fas fa-moon"></i> Dark/Light</button>
+                <button class="logout-btn" onclick="playClickSound(); adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        
+        <div id="adminGrid" class="admin-grid"></div>
+        
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> Provider: Mr Prince Team 2026
+            <div class="admin-email">
+                <i class="fas fa-envelope"></i> Admin: Mrprince0911@gmail.com
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== PANEL SWITCHING ====================
+    function openUserPanel() {
+        playClickSound();
+        document.getElementById('startPage').style.display = 'none';
+        document.getElementById('userPanel').classList.add('active');
+        document.getElementById('adminPanel').classList.remove('active');
+    }
+
+    function openAdminPanelFromStart() {
+        playClickSound();
+        document.getElementById('startPage').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('active');
+        document.getElementById('userPanel').classList.remove('active');
+    }
+
+    function goBackToStart() {
+        playClickSound();
+        document.getElementById('startPage').style.display = 'flex';
+        document.getElementById('userPanel').classList.remove('active');
+        document.getElementById('adminPanel').classList.remove('active');
+        if (document.getElementById('loginUsername')) document.getElementById('loginUsername').value = '';
+        if (document.getElementById('loginPassword')) document.getElementById('loginPassword').value = '';
+        if (document.getElementById('adminPassword')) document.getElementById('adminPassword').value = '';
+        if (document.getElementById('userLoginSection')) document.getElementById('userLoginSection').style.display = 'flex';
+        if (document.getElementById('userDashboardSection')) document.getElementById('userDashboardSection').style.display = 'none';
+        if (document.getElementById('adminLoginSection')) document.getElementById('adminLoginSection').style.display = 'flex';
+        if (document.getElementById('adminDashboardSection')) document.getElementById('adminDashboardSection').style.display = 'none';
+    }
+
+    // ==================== SOUND EFFECTS ====================
+    function playClickSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.value = 880;
+        gainNode.gain.value = 0.15;
+        oscillator.start();
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.3);
+        oscillator.stop(audioContext.currentTime + 0.3);
+    }
+
+    function playSuccessSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.frequency.value = 1046.50;
+        gainNode.gain.value = 0.2;
+        oscillator.start();
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.5);
+        oscillator.stop(audioContext.currentTime + 0.5);
+    }
+
+    function playHackingSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        for(let i = 0; i < 8; i++) {
+            setTimeout(() => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.frequency.value = 200 + (Math.random() * 800);
+                gainNode.gain.value = 0.1;
+                oscillator.start();
+                gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.2);
+                oscillator.stop(audioContext.currentTime + 0.2);
+            }, i * 80);
+        }
+        setTimeout(() => {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = 80;
+            oscillator.type = 'sawtooth';
+            gainNode.gain.value = 0.15;
+            oscillator.start();
+            gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.8);
+            oscillator.stop(audioContext.currentTime + 0.8);
+        }, 200);
+    }
+
+    function showHackingAnimation() {
+        return new Promise((resolve) => {
+            const overlay = document.createElement('div');
+            overlay.className = 'hacking-overlay';
+            overlay.innerHTML = `
+                <div class="hacking-text">
+                    <h1>⚠️ ACCESS GRANTED ⚠️</h1>
+                    <p>Mr Prince is Boss! Hahaha! 🔥👑</p>
+                    <p style="font-size: 1rem; margin-top: 1rem;">Welcome to the Premium Zone...</p>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            playHackingSound();
+            setTimeout(() => {
+                overlay.remove();
+                resolve();
+            }, 3000);
+        });
+    }
+
+    // ==================== USER PANEL DATA ====================
+    let originalUsers = JSON.parse(localStorage.getItem('pro_original_users')) || [];
+    let originalTools = JSON.parse(localStorage.getItem('pro_original_tools')) || [
+        { id: 1, name: "Web Scraper Pro", iconType: "image", iconData: "https://via.placeholder.com/90?text=Web+Scraper", link: "https://example.com/tool1", description: "Extract data from any website with powerful scraping engine.", createdBy: "original" },
+        { id: 2, name: "SEO Analyzer", iconType: "image", iconData: "https://via.placeholder.com/90?text=SEO", link: "https://example.com/tool2", description: "Analyze your website SEO score and get optimization tips.", createdBy: "original" },
+        { id: 3, name: "Code Formatter", iconType: "image", iconData: "https://via.placeholder.com/90?text=Code", link: "https://example.com/tool3", description: "Format and beautify HTML, CSS, JavaScript code instantly.", createdBy: "original" },
+        { id: 4, name: "Image Optimizer", iconType: "image", iconData: "https://via.placeholder.com/90?text=Image", link: "https://example.com/tool4", description: "Compress images without losing quality.", createdBy: "original" }
+    ];
+    let subAdminData = JSON.parse(localStorage.getItem('pro_subadmin_data')) || {};
+    let currentUser = null;
+
+    function getUserData(username, password) {
+        const originalUser = originalUsers.find(u => u.username === username && u.password === password);
+        if (originalUser) return { type: 'original', tools: originalTools };
+        for (const [adminKey, adminData] of Object.entries(subAdminData)) {
+            const user = adminData.users?.find(u => u.username === username && u.password === password);
+            if (user) {
+                const subAdminTools = adminData.tools || [];
+                const allTools = [...originalTools];
+                subAdminTools.forEach(subTool => {
+                    if (!allTools.some(t => t.id === subTool.id)) allTools.push(subTool);
+                });
+                return { type: 'sub', tools: allTools, adminKey: adminKey };
+            }
+        }
+        return null;
+    }
+
+    async function handleUserLogin() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        const userData = getUserData(username, password);
+        if (userData) {
+            currentUser = { username, password, type: userData.type, adminKey: userData.adminKey, tools: userData.tools };
+            localStorage.setItem('pro_current_user', JSON.stringify({ username, password, type: userData.type, adminKey: userData.adminKey }));
+            await showHackingAnimation();
+            playSuccessSound();
+            document.getElementById('userLoginSection').style.display = 'none';
+            document.getElementById('userDashboardSection').style.display = 'block';
+            renderTools();
+            applyDarkModeFromStorage();
+        } else {
+            alert('❌ Invalid username or password! Contact admin on WhatsApp for premium access.');
+        }
+    }
+
+    function renderTools() {
+        const container = document.getElementById('toolsGrid');
+        container.innerHTML = '';
+        if (!currentUser.tools || currentUser.tools.length === 0) {
+            container.innerHTML = `<div class="empty-state"><i class="fas fa-tools"></i><p>No tools available. Contact admin to add tools.</p></div>`;
+        } else {
+            currentUser.tools.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'premium-card';
+                card.setAttribute('data-name', tool.name.toLowerCase());
+                card.innerHTML = `
+                    <div class="card-badge"><i class="fas fa-star"></i> Premium Tool</div>
+                    <div class="card-icon"><img src="${tool.iconData}" onerror="this.src='https://via.placeholder.com/90?text=Tool'"></div>
+                    <div class="card-content">
+                        <h3>${escapeHtml(tool.name)}</h3>
+                        <p class="card-description">${escapeHtml(tool.description || 'Professional toolkit for advanced users')}</p>
+                        <a href="${tool.link}" target="_blank" class="card-btn" onclick="playClickSound()"><i class="fas fa-external-link-alt"></i> Launch Tool</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    }
+
+    function filterUserItems() {
+        const term = document.getElementById('searchInput').value.toLowerCase();
+        document.querySelectorAll('#toolsGrid .premium-card').forEach(card => {
+            const name = card.getAttribute('data-name');
+            card.style.display = name && name.includes(term) ? '' : 'none';
+        });
+    }
+
+    function userLogout() {
+        localStorage.removeItem('pro_current_user');
+        currentUser = null;
+        document.getElementById('userLoginSection').style.display = 'flex';
+        document.getElementById('userDashboardSection').style.display = 'none';
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+    }
+
+    function openAccessWhatsApp() {
+        window.open(`https://wa.me/923302343467?text=${encodeURIComponent("Hello Admin, I need access to Prince Pro Store.")}`, '_blank');
+    }
+
+    function contactForPackage(pkg) {
+        window.open(`https://wa.me/923302343467?text=${encodeURIComponent(`Hello Admin, I am interested in ${pkg} for Prince Pro Store.`)}`, '_blank');
+    }
+
+    // ==================== ADMIN PANEL ====================
+    let subAdmins = JSON.parse(localStorage.getItem('pro_subadmins')) || [];
+    let userHistory = JSON.parse(localStorage.getItem('pro_user_history')) || [];
+    let currentAdmin = null;
+    const ORIGINAL_PASSWORD = "Mr Prince Team";
+
+    function handleAdminLogin() {
+        const enteredPass = document.getElementById('adminPassword').value.trim();
+        
+        // Check for Original Admin
+        if (enteredPass === ORIGINAL_PASSWORD) {
+            currentAdmin = { type: 'original' };
+            document.getElementById('adminLoginSection').style.display = 'none';
+            document.getElementById('adminDashboardSection').style.display = 'block';
+            document.getElementById('adminRoleBadge').innerHTML = '<i class="fas fa-crown"></i> Original Admin (Full Access)';
+            renderAdminDashboard();
+            applyDarkModeFromStorage();
+            return;
+        }
+        
+        // Check for Sub-Admin
+        const validSub = subAdmins.find(s => s.password === enteredPass && new Date(s.expiresAt) > new Date());
+        if (validSub) {
+            currentAdmin = { type: 'sub', password: enteredPass, expiresAt: validSub.expiresAt };
+            document.getElementById('adminLoginSection').style.display = 'none';
+            document.getElementById('adminDashboardSection').style.display = 'block';
+            document.getElementById('adminRoleBadge').innerHTML = '<i class="fas fa-user-tie"></i> Sub-Admin (Can Only Create Users)';
+            renderSubAdminDashboard();
+            applyDarkModeFromStorage();
+            return;
+        }
+        
+        alert('❌ Invalid admin password!');
+    }
+
+    function renderSubAdminDashboard() {
+        const grid = document.getElementById('adminGrid');
+        grid.innerHTML = `
+            <div class="admin-card">
+                <div class="card-title"><i class="fas fa-users"></i> User Management</div>
+                <div class="form-group"><label>Username</label><input type="text" id="newUsername" placeholder="Enter username"></div>
+                <div class="form-group"><label>Password</label><input type="text" id="newPassword" placeholder="Enter password"></div>
+                <button class="btn-primary" onclick="createSubAdminUser()"><i class="fas fa-user-plus"></i> Create User</button>
+                <div style="margin-top:1.5rem;"><label><strong>Your Users</strong></label><div id="usersList" class="items-list"></div></div>
+            </div>
+            <div class="admin-card">
+                <div class="card-title"><i class="fas fa-wrench"></i> Tools</div>
+                <div class="info-note">
+                    <i class="fas fa-lock"></i> Sub-Admins cannot add or modify tools. Only Original Admin can manage tools.
+                </div>
+                <div style="margin-top:1rem;"><label><strong>Available Tools (Read Only)</strong></label>
+                <div id="toolsList" class="items-list"></div></div>
+            </div>
+        `;
+        refreshSubAdminLists();
+    }
+
+    function refreshSubAdminLists() {
+        const usersContainer = document.getElementById('usersList');
+        const toolsContainer = document.getElementById('toolsList');
+        
+        // Get this sub-admin's users
+        const subData = subAdminData[currentAdmin.password] || { users: [], tools: [] };
+        
+        if (usersContainer) {
+            usersContainer.innerHTML = '';
+            subData.users.forEach((u, i) => {
+                usersContainer.innerHTML += `<div class="list-item"><span><i class="fas fa-user"></i> <strong>${escapeHtml(u.username)}</strong></span><button class="delete-btn" onclick="deleteSubAdminUser(${i})">Delete</button></div>`;
+            });
+            if (subData.users.length === 0) usersContainer.innerHTML = '<div style="padding:0.5rem;">No users created yet</div>';
+        }
+        
+        if (toolsContainer) {
+            toolsContainer.innerHTML = '';
+            originalTools.forEach(t => {
+                toolsContainer.innerHTML += `<div class="list-item"><span><img src="${t.iconData}" style="width:30px;height:30px;border-radius:8px;margin-right:8px;"> ${escapeHtml(t.name)}</span><span style="color:#888; font-size:0.7rem;"><i class="fas fa-lock"></i> Read only</span></div>`;
+            });
+            if (originalTools.length === 0) toolsContainer.innerHTML = '<div style="padding:0.5rem;">No tools available</div>';
+        }
+    }
+
+    function createSubAdminUser() {
+        const uname = document.getElementById('newUsername').value.trim();
+        const pwd = document.getElementById('newPassword').value.trim();
+        if (!uname || !pwd) return alert('Enter username & password');
+        
+        const subData = subAdminData[currentAdmin.password] || { users: [], tools: [] };
+        if (subData.users.find(u => u.username === uname)) return alert('Username exists');
+        
+        subData.users.push({ username: uname, password: pwd, plan: 'premium', createdBy: currentAdmin.password });
+        subAdminData[currentAdmin.password] = subData;
+        localStorage.setItem('pro_subadmin_data', JSON.stringify(subAdminData));
+        
+        // Add to history
+        userHistory.push({ username: uname, createdBy: `Sub-Admin (${currentAdmin.password})`, timestamp: new Date().toISOString() });
+        localStorage.setItem('pro_user_history', JSON.stringify(userHistory));
+        
+        refreshSubAdminLists();
+        document.getElementById('newUsername').value = '';
+        document.getElementById('newPassword').value = '';
+        alert('✅ User created successfully!');
+    }
+
+    function deleteSubAdminUser(idx) {
+        if (confirm('Delete this user?')) {
+            const subData = subAdminData[currentAdmin.password] || { users: [], tools: [] };
+            subData.users.splice(idx, 1);
+            subAdminData[currentAdmin.password] = subData;
+            localStorage.setItem('pro_subadmin_data', JSON.stringify(subAdminData));
+            refreshSubAdminLists();
+        }
+    }
+
+    function renderAdminDashboard() {
+        const grid = document.getElementById('adminGrid');
+        grid.innerHTML = `
+            <div class="admin-card">
+                <div class="card-title"><i class="fas fa-users"></i> User Management</div>
+                <div class="form-group"><label>Username</label><input type="text" id="newUsername" placeholder="Enter username"></div>
+                <div class="form-group"><label>Password</label><input type="text" id="newPassword" placeholder="Enter password"></div>
+                <button class="btn-primary" onclick="createUser()"><i class="fas fa-user-plus"></i> Create User</button>
+                <div style="margin-top:1.5rem;"><label><strong>Your Users</strong></label><div id="usersList" class="items-list"></div></div>
+            </div>
+            <div class="admin-card">
+                <div class="card-title"><i class="fas fa-wrench"></i> Tools Management</div>
+                <div class="form-group"><label>Tool Name</label><input type="text" id="toolName" placeholder="Tool name"></div>
+                <div class="form-group"><label>Tool Icon (Upload)</label><input type="file" id="toolIconFile" accept="image/*" onchange="previewToolIcon()"><div id="toolIconPreview"></div><input type="hidden" id="toolIconData"></div>
+                <div class="form-group"><label>Tool Link</label><input type="text" id="toolLink" placeholder="https://..."></div>
+                <div class="form-group"><label>Description</label><input type="text" id="toolDesc" placeholder="Brief description"></div>
+                <button class="btn-primary" onclick="addTool()"><i class="fas fa-plus-circle"></i> Add Tool</button>
+                <div style="margin-top:1.5rem;"><label><strong>Your Tools</strong></label><div id="toolsList" class="items-list"></div></div>
+            </div>
+            <div class="admin-card">
+                <div class="card-title"><i class="fas fa-user-tie"></i> Sub-Admin Management</div>
+                <div class="form-group"><label>Create Sub-Admin Password</label><input type="text" id="subPassword" placeholder="Set password"></div>
+                <div class="form-group"><label>Duration</label><select id="subDuration"><option value="week">1 Week</option><option value="month">1 Month</option></select></div>
+                <button class="btn-primary" onclick="createSubAdmin()"><i class="fas fa-user-plus"></i> Create Sub-Admin</button>
+                <div style="margin-top:1.5rem;"><label><strong>Active Sub-Admins</strong></label><div id="subAdminsList" class="items-list"></div></div>
+                <div style="margin-top:1.5rem;"><label><strong>📜 User Creation History</strong></label><div id="userHistoryList" class="items-list"></div></div>
+            </div>
+        `;
+        refreshAdminLists();
+    }
+
+    function refreshAdminLists() {
+        const usersContainer = document.getElementById('usersList');
+        const toolsContainer = document.getElementById('toolsList');
+        const subsContainer = document.getElementById('subAdminsList');
+        const historyContainer = document.getElementById('userHistoryList');
+        
+        if (usersContainer) {
+            usersContainer.innerHTML = '';
+            originalUsers.forEach((u, i) => {
+                usersContainer.innerHTML += `<div class="list-item"><span><i class="fas fa-user"></i> <strong>${escapeHtml(u.username)}</strong></span><button class="delete-btn" onclick="deleteUser(${i})">Delete</button></div>`;
+            });
+            if (originalUsers.length === 0) usersContainer.innerHTML = '<div style="padding:0.5rem;">No users</div>';
+        }
+        
+        if (toolsContainer) {
+            toolsContainer.innerHTML = '';
+            originalTools.forEach((t, i) => {
+                toolsContainer.innerHTML += `<div class="list-item"><span><img src="${t.iconData}" style="width:30px;height:30px;border-radius:8px;margin-right:8px;"> ${escapeHtml(t.name)}</span><button class="delete-btn" onclick="deleteTool(${i})">Delete</button></div>`;
+            });
+            if (originalTools.length === 0) toolsContainer.innerHTML = '<div style="padding:0.5rem;">No tools</div>';
+        }
+        
+        if (subsContainer) {
+            subsContainer.innerHTML = '';
+            const now = new Date();
+            subAdmins.forEach((s, i) => {
+                const isValid = new Date(s.expiresAt) > now;
+                subsContainer.innerHTML += `<div class="subadmin-item ${!isValid ? 'expired' : ''}"><span>Password: <strong>${escapeHtml(s.password)}</strong><br><small>Expires: ${new Date(s.expiresAt).toLocaleString()} (${s.duration})</small></span><button class="delete-btn" onclick="deleteSubAdmin(${i})">Delete</button></div>`;
+            });
+            if (subAdmins.length === 0) subsContainer.innerHTML = '<div style="padding:0.5rem;">No sub-admins</div>';
+        }
+        
+        if (historyContainer) {
+            historyContainer.innerHTML = '';
+            [...userHistory].reverse().forEach(e => {
+                historyContainer.innerHTML += `<div class="history-item"><i class="fas fa-user-plus"></i> <strong>${escapeHtml(e.username)}</strong> created by <strong>${escapeHtml(e.createdBy)}</strong><br><small>${new Date(e.timestamp).toLocaleString()}</small></div>`;
+            });
+            if (userHistory.length === 0) historyContainer.innerHTML = '<div style="padding:0.5rem;">No history</div>';
+        }
+    }
+
+    function createUser() {
+        const uname = document.getElementById('newUsername').value.trim();
+        const pwd = document.getElementById('newPassword').value.trim();
+        if (!uname || !pwd) return alert('Enter username & password');
+        if (originalUsers.find(u => u.username === uname)) return alert('Username exists');
+        originalUsers.push({ username: uname, password: pwd, plan: 'premium', createdBy: 'original' });
+        userHistory.push({ username: uname, createdBy: 'Original Admin', timestamp: new Date().toISOString() });
+        localStorage.setItem('pro_original_users', JSON.stringify(originalUsers));
+        localStorage.setItem('pro_user_history', JSON.stringify(userHistory));
+        refreshAdminLists();
+        document.getElementById('newUsername').value = '';
+        document.getElementById('newPassword').value = '';
+        alert('✅ User created');
+    }
+
+    function deleteUser(idx) { originalUsers.splice(idx,1); localStorage.setItem('pro_original_users', JSON.stringify(originalUsers)); refreshAdminLists(); }
+
+    function previewToolIcon() {
+        const file = document.getElementById('toolIconFile').files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => { document.getElementById('toolIconPreview').innerHTML = `<img src="${e.target.result}" style="width:60px;height:60px;border-radius:12px;">`; document.getElementById('toolIconData').value = e.target.result; };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function addTool() {
+        const name = document.getElementById('toolName').value.trim();
+        const icon = document.getElementById('toolIconData').value;
+        const link = document.getElementById('toolLink').value.trim();
+        const desc = document.getElementById('toolDesc').value.trim() || "Premium tool";
+        if (!name || !icon || !link) return alert('Fill all fields');
+        const newId = originalTools.length ? Math.max(...originalTools.map(t=>t.id)) + 1 : 1;
+        originalTools.push({ id: newId, name, iconType: "image", iconData: icon, link, description: desc, createdBy: 'original' });
+        localStorage.setItem('pro_original_tools', JSON.stringify(originalTools));
+        refreshAdminLists();
+        document.getElementById('toolName').value = '';
+        document.getElementById('toolIconFile').value = '';
+        document.getElementById('toolIconPreview').innerHTML = '';
+        document.getElementById('toolIconData').value = '';
+        document.getElementById('toolLink').value = '';
+        document.getElementById('toolDesc').value = '';
+        alert('✅ Tool added');
+    }
+
+    function deleteTool(idx) { originalTools.splice(idx,1); localStorage.setItem('pro_original_tools', JSON.stringify(originalTools)); refreshAdminLists(); }
+
+    function createSubAdmin() {
+        const pass = document.getElementById('subPassword').value.trim();
+        const dur = document.getElementById('subDuration').value;
+        if (!pass) return alert('Enter password');
+        if (subAdmins.find(s=>s.password===pass)) return alert('Already exists');
+        if (pass === ORIGINAL_PASSWORD) return alert('Cannot use original admin password');
+        
+        const now = new Date();
+        let expires = new Date();
+        let txt = dur === 'week' ? (expires.setDate(now.getDate()+7), '1 Week') : (expires.setMonth(now.getMonth()+1), '1 Month');
+        
+        subAdmins.push({ password: pass, createdAt: now.toISOString(), expiresAt: expires.toISOString(), duration: txt });
+        subAdminData[pass] = { users: [], tools: [] };
+        localStorage.setItem('pro_subadmins', JSON.stringify(subAdmins));
+        localStorage.setItem('pro_subadmin_data', JSON.stringify(subAdminData));
+        refreshAdminLists();
+        document.getElementById('subPassword').value = '';
+        alert(`✅ Sub-admin created! Password: ${pass}\nValid for ${txt}\nSub-admin can ONLY create users (cannot add tools)`);
+    }
+
+    function deleteSubAdmin(idx) {
+        if (confirm('Delete this sub-admin? All their data will be deleted!')) {
+            const sub = subAdmins[idx];
+            if(sub) delete subAdminData[sub.password];
+            subAdmins.splice(idx,1);
+            localStorage.setItem('pro_subadmins', JSON.stringify(subAdmins));
+            localStorage.setItem('pro_subadmin_data', JSON.stringify(subAdminData));
+            refreshAdminLists();
+        }
+    }
+
+    function adminLogout() {
+        currentAdmin = null;
+        document.getElementById('adminLoginSection').style.display = 'flex';
+        document.getElementById('adminDashboardSection').style.display = 'none';
+        document.getElementById('adminPassword').value = '';
+    }
+
+    // ==================== COMMON FUNCTIONS ====================
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('pro_dark_mode', document.body.classList.contains('dark-mode'));
+    }
+    function applyDarkModeFromStorage() { if (localStorage.getItem('pro_dark_mode') === 'true') document.body.classList.add('dark-mode'); }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]); }
+
+    applyDarkModeFromStorage();
+</script>
+</body>
+</html>
